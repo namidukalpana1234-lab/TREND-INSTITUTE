@@ -1,0 +1,2172 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="TREND INSTITUTE" />
+  <title>TREND INSTITUTE — Class Manager</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-soft: #eff6ff;
+      --dark: #0f172a;
+      --dark-2: #1e293b;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --warning: #d97706;
+      --warning-soft: #fef3c7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --whatsapp: #16a34a;
+      --radius: 16px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Inter', 'Noto Sans Sinhala', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+    }
+
+    .app-shell {
+      max-width: 780px;
+      margin: 0 auto;
+      min-height: 100vh;
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(135deg, var(--dark) 0%, var(--dark-2) 100%);
+      color: #fff;
+      padding: 12px 16px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.18);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: #1e293b;
+      border: 1.5px solid rgba(255,255,255,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-info h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: #cbd5e1;
+      margin-top: 2px;
+      flex-wrap: wrap;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .pill-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .pill-btn:active {
+      transform: scale(0.97);
+    }
+
+    .pill-btn.amber {
+      background: rgba(245, 158, 11, 0.2);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+    }
+
+    .install-banner {
+      display: none;
+      margin-top: 10px;
+      background: rgba(37, 99, 235, 0.25);
+      border: 1px solid rgba(96, 165, 250, 0.4);
+      border-radius: 10px;
+      padding: 8px 12px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .install-banner.show {
+      display: flex;
+    }
+
+    .main-content {
+      padding: 14px;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 12px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      margin-bottom: 11px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 11px;
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s, opacity 0.15s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      width: 100%;
+    }
+
+    .btn-dark {
+      background: var(--dark);
+      color: #fff;
+    }
+
+    .btn-wa {
+      background: var(--whatsapp);
+      color: #fff;
+    }
+
+    .btn-wa-outline {
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+    }
+
+    .btn-soft {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .btn-sm {
+      padding: 7px 10px;
+      font-size: 12px;
+      border-radius: 9px;
+    }
+
+    .bulk-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .bulk-btn {
+      padding: 9px 6px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .bulk-btn.present { background: var(--success-soft); color: var(--success); border-color: #bbf7d0; }
+    .bulk-btn.late { background: var(--warning-soft); color: var(--warning); border-color: #fde68a; }
+    .bulk-btn.absent { background: var(--danger-soft); color: var(--danger); border-color: #fecaca; }
+
+    .student-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+
+    .student-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .student-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .student-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .badge-index {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-family: monospace;
+      font-size: 12px;
+    }
+
+    .badge-track {
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    .badge-pass {
+      background: #fef9c3;
+      color: #854d0e;
+      font-family: monospace;
+    }
+
+    .wa-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .chip-toggle {
+      padding: 8px 4px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .chip-toggle.present, .chip-toggle.paid {
+      background: var(--success-soft);
+      border-color: #86efac;
+      color: var(--success);
+    }
+
+    .chip-toggle.late, .chip-toggle.partial {
+      background: var(--warning-soft);
+      border-color: #fcd34d;
+      color: var(--warning);
+    }
+
+    .chip-toggle.absent, .chip-toggle.unpaid {
+      background: var(--danger-soft);
+      border-color: #fca5a5;
+      color: var(--danger);
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .stat-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      z-index: 50;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    .bottom-nav.hidden {
+      display: none;
+    }
+
+    .nav-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 5px 2px;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-btn span.ico {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #fff;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .op-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .op-choice {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      background: var(--surface-2);
+    }
+
+    .op-choice.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    th {
+      background: var(--surface-2);
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .info-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 74px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--dark);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      z-index: 120;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-shell">
+  <header class="app-header">
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-logo" id="logoBox" onclick="handleLogoClick()" title="Institute Logo">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.2">
+            <polygon points="12 2 22 20 2 20"></polygon>
+            <circle cx="12" cy="14" r="3"></circle>
+          </svg>
+        </div>
+        <div class="brand-info">
+          <h1 id="headerInstituteName">TREND INSTITUTE</h1>
+          <div class="brand-sub">
+            <span class="live-dot" id="syncDot"></span>
+            <span id="syncLabel">Live Sync Ready</span>
+            <span>•</span>
+            <span id="activeSessionLabel">Main Teacher</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="pill-btn amber" onclick="openLoginModal(false)">👤 Login / Switch</button>
+        <button class="pill-btn" onclick="syncFromCloud()" title="Sync Now">↻</button>
+        <button class="pill-btn" id="headerSettingsBtn" onclick="switchTab('settings')" title="Settings">⚙️</button>
+      </div>
+    </div>
+
+    <div class="install-banner" id="installBanner">
+      <span>📲 Phone එකට App එකක් ලෙස Install කරගන්න</span>
+      <button class="btn btn-primary btn-sm" style="width:auto;" onclick="triggerInstall()">Install App</button>
+    </div>
+  </header>
+
+  <main class="main-content" id="staffContent">
+    <section id="sec-register" class="section active">
+      <div class="card">
+        <div class="card-title">
+          <span>📝 Student Registration & Login Profile</span>
+          <span class="badge badge-index" id="nextIndexPreview">2028001</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label>Student Name (සිසුවාගේ නම) *</label>
+            <input type="text" id="regName" placeholder="e.g. Kavindu Perera" />
+          </div>
+          <div class="field">
+            <label>WhatsApp Number *</label>
+            <input type="tel" id="regPhone" placeholder="e.g. 0771234567" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label>Class / Grade (පන්තිය)</label>
+            <select id="regGrade" onchange="updateNextIndexPreview()"></select>
+          </div>
+          <div class="field">
+            <label>Class Track (පන්ති වර්ගය)</label>
+            <select id="regTrack">
+              <option value="Theory Class">Theory Class</option>
+              <option value="Paper Class">Paper Class</option>
+              <option value="Both">Both (Theory + Paper)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Student Login Password (සිසුවාට Log වීමට Password එකක්)</label>
+          <input type="text" id="regPassword" placeholder="Auto-generated if left blank (e.g. 1234)" />
+        </div>
+
+        <button class="btn btn-primary" onclick="registerStudent()">+ Register Student & Create Login</button>
+
+        <div id="justRegisteredBox" style="display:none; margin-top:12px; padding:12px; border-radius:12px; background:#ecfdf5; border:1px solid #a7f3d0;">
+          <div style="font-size:13px; font-weight:700; color:#065f46;" id="justRegText"></div>
+          <div class="wa-actions">
+            <button class="btn btn-wa btn-sm" id="justRegWaIndex">📲 Index & Login WhatsApp</button>
+            <button class="btn btn-wa-outline btn-sm" id="justRegWaFull">📄 සම්පූර්ණ විස්තර WhatsApp</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>👥 Registered Students (<span id="studentCount">0</span>)</span>
+          <select id="filterGrade" style="width:auto; padding:6px 10px; font-size:12px;" onchange="renderStudents()"></select>
+        </div>
+
+        <div class="field">
+          <input type="text" id="searchStudent" placeholder="🔍 Search by Name or Index No..." oninput="renderStudents()" />
+        </div>
+
+        <div id="studentList"></div>
+      </div>
+    </section>
+
+    <section id="sec-attendance" class="section">
+      <div class="card">
+        <div class="card-title">
+          <span>📅 පැමිණීම / Attendance</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label>Class (පන්තිය)</label>
+            <select id="attGrade" onchange="renderAttendance()"></select>
+          </div>
+          <div class="field">
+            <label>Session Type</label>
+            <select id="attType" onchange="toggleAttMode()">
+              <option value="theory">Theory Class (Daily Date)</option>
+              <option value="paper">Paper Class (Monthly W1–W4)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2" id="attTheoryDateRow">
+          <div class="field">
+            <label>Date (දිනය)</label>
+            <input type="date" id="attDate" onchange="renderAttendance()" />
+          </div>
+          <div class="field">
+            <label>Quick Index Mark (විභාග අංකයෙන්)</label>
+            <div style="display:flex; gap:6px;">
+              <input type="text" id="quickAttIndex" placeholder="Index No" />
+              <button class="btn btn-primary btn-sm" style="width:auto; white-space:nowrap;" onclick="quickMarkPresent()">✓ Present</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" id="attPaperMonthRow" style="display:none;">
+          <div class="field">
+            <label>Month (මාසය)</label>
+            <input type="month" id="attPaperMonth" onchange="renderAttendance()" />
+          </div>
+          <div class="field">
+            <label>Info</label>
+            <div style="font-size:12px; color:var(--muted); padding-top:8px;">Tap W1–W4 to cycle: Present (✓) → Absent (✕) → Clear</div>
+          </div>
+        </div>
+
+        <div class="bulk-row" id="bulkAttRow">
+          <button class="bulk-btn present" onclick="markAllAttendance('Present')">✓ All Present</button>
+          <button class="bulk-btn late" onclick="markAllAttendance('Late')">⏰ All Late</button>
+          <button class="bulk-btn absent" onclick="markAllAttendance('Absent')">✕ All Absent</button>
+        </div>
+      </div>
+
+      <div class="stats-strip" id="attStats">
+        <div class="stat-box"><div class="stat-num" id="statPresent">0</div><div class="stat-lbl">Present</div></div>
+        <div class="stat-box"><div class="stat-num" style="color:var(--warning);" id="statLate">0</div><div class="stat-lbl">Late</div></div>
+        <div class="stat-box"><div class="stat-num" style="color:var(--danger);" id="statAbsent">0</div><div class="stat-lbl">Absent</div></div>
+      </div>
+
+      <div id="attendanceList"></div>
+    </section>
+
+    <section id="sec-fees" class="section">
+      <div class="card">
+        <div class="card-title">
+          <span>💳 පන්ති ගාස්තු / Class Fees</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label>Class (පන්තිය)</label>
+            <select id="feeGrade" onchange="renderFees()"></select>
+          </div>
+          <div class="field">
+            <label>Month (මාසය)</label>
+            <input type="month" id="feeMonth" onchange="renderFees()" />
+          </div>
+        </div>
+        <div style="font-size:12px; color:var(--muted);">
+          • <b>Theory Fee:</b> Tap to cycle Paid / Unpaid / Partial<br/>
+          • <b>Paper Class (4 Weeks):</b> Tap W1–W4 to cycle Paid / Unpaid / Partial
+        </div>
+      </div>
+
+      <div id="feesList"></div>
+    </section>
+
+    <section id="sec-marks" class="section">
+      <div class="card">
+        <div class="card-title">
+          <span>🏆 Paper Class ලකුණු / Marks</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label>Class (පන්තිය)</label>
+            <select id="marksGrade" onchange="renderMarks()"></select>
+          </div>
+          <div class="field">
+            <label>Paper Title / Date</label>
+            <input type="text" id="paperTitle" value="Paper 01" onchange="renderMarks()" />
+          </div>
+        </div>
+      </div>
+
+      <div id="marksList"></div>
+    </section>
+
+    <section id="sec-reports" class="section">
+      <div class="card">
+        <div class="card-title">
+          <span>📄 PDF වාර්තා / PDF Reports</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label>Class (පන්තිය)</label>
+            <select id="repGrade"></select>
+          </div>
+          <div class="field">
+            <label>Month (මාසය)</label>
+            <input type="month" id="repMonth" />
+          </div>
+        </div>
+
+        <div style="display:grid; gap:8px;">
+          <button class="btn btn-primary" onclick="generatePDFReport('marks')">📄 Marks List PDF (ලකුණු ලැයිස්තුව පමණක්)</button>
+          <button class="btn btn-dark" onclick="generatePDFReport('attendance')">📅 Attendance PDF (පැමිණීම පමණක්)</button>
+          <button class="btn btn-wa" onclick="generatePDFReport('both')">📑 Combined Report PDF (ලකුණු + පැමිණීම දෙකම)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>📊 Spreadsheet View & Export</span>
+          <button class="btn btn-soft btn-sm" onclick="downloadCSV()">⬇ Download CSV / Excel</button>
+        </div>
+        <div class="table-wrap">
+          <table id="spreadsheetTable">
+            <thead>
+              <tr>
+                <th>Index</th>
+                <th>Password</th>
+                <th>Name</th>
+                <th>Grade</th>
+                <th>Track</th>
+                <th>WhatsApp</th>
+                <th>Theory Att.</th>
+                <th>Paper Att.</th>
+                <th>Theory Fee</th>
+                <th>Paper W1-W4</th>
+                <th>Marks</th>
+              </tr>
+            </thead>
+            <tbody id="spreadsheetBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-settings" class="section">
+      <div class="card">
+        <div class="card-title"><span>🏫 Institute Branding</span></div>
+        <div class="field">
+          <label>Institute Name</label>
+          <input type="text" id="setInstName" value="TREND INSTITUTE" />
+        </div>
+        <div class="field">
+          <label>Upload Logo</label>
+          <input type="file" id="setLogoInput" accept="image/*" onchange="handleLogoUpload(event)" />
+        </div>
+        <button class="btn btn-primary" onclick="saveBranding()">Save Branding</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>➕ Add Future Class / Grade</span></div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Class Name (e.g. Grade 09)</label>
+            <input type="text" id="newClassName" placeholder="Grade 09" />
+          </div>
+          <div class="field">
+            <label>4-Digit Index Prefix (e.g. 2029)</label>
+            <input type="text" id="newClassPrefix" maxlength="4" placeholder="2029" />
+          </div>
+        </div>
+        <button class="btn btn-dark" style="width:100%;" onclick="addNewClass()">+ Add Class</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>👥 Teacher & Supporters PINs (3 Controllers)</span></div>
+        <div id="operatorSettingsList"></div>
+        <button class="btn btn-primary" onclick="saveOperators()">Save PINs</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>☁️ Multi-Device Google Sheets Live Sync</span></div>
+        <p style="font-size:12px; color:var(--muted); margin-top:0;">
+          Connected Google Apps Script Web App URL:
+        </p>
+        <div class="field">
+          <label>Google Apps Script Web App URL</label>
+          <input type="url" id="setSyncUrl" />
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <button class="btn btn-primary" onclick="saveSyncUrl()">Save & Sync</button>
+          <button class="btn btn-soft" onclick="copyAppsScript()">📋 Copy Script Code</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <main class="main-content" id="studentPortalContent" style="display:none;"></main>
+
+  <nav class="bottom-nav" id="staffBottomNav">
+    <button class="nav-btn active" data-tab="register" onclick="switchTab('register')">
+      <span class="ico">📝</span>
+      <span>Register</span>
+    </button>
+    <button class="nav-btn" data-tab="attendance" onclick="switchTab('attendance')">
+      <span class="ico">📅</span>
+      <span>Attendance</span>
+    </button>
+    <button class="nav-btn" data-tab="fees" onclick="switchTab('fees')">
+      <span class="ico">💳</span>
+      <span>Fees</span>
+    </button>
+    <button class="nav-btn" data-tab="marks" onclick="switchTab('marks')">
+      <span class="ico">🏆</span>
+      <span>Marks</span>
+    </button>
+    <button class="nav-btn" data-tab="reports" onclick="switchTab('reports')">
+      <span class="ico">📄</span>
+      <span>PDF / Sheet</span>
+    </button>
+  </nav>
+</div>
+
+<div class="modal-backdrop" id="loginModal">
+  <div class="modal-card">
+    <h3 style="margin:0 0 4px 0; font-size:17px;">🔐 Login / පිවිසීම තෝරන්න</h3>
+    <p style="margin:0; font-size:12px; color:var(--muted);">TREND INSTITUTE — Staff & Student Portal</p>
+
+    <div class="op-grid" id="modalRoleList"></div>
+
+    <div id="staffLoginFields">
+      <div class="field">
+        <label id="staffPinLabel">Enter 4-Digit PIN (Default: 1111 / 2222 / 3333)</label>
+        <input type="password" id="modalPinInput" maxlength="4" inputmode="numeric" placeholder="••••" />
+      </div>
+    </div>
+
+    <div id="studentLoginFields" style="display:none;">
+      <div class="field">
+        <label>Enter Index (විභාග අංකය ඇතුළත් කරන්න)</label>
+        <input type="text" id="modalStudentIndex" inputmode="numeric" placeholder="e.g. 2028001" />
+      </div>
+      <div class="field">
+        <label>Password (මුරපදය)</label>
+        <input type="password" id="modalStudentPassword" placeholder="Enter your password" />
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;">
+      <button class="btn btn-soft" onclick="closeLoginModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="confirmLogin()">Login</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="pdfModal">
+  <div class="modal-card" style="max-width:680px; max-height:88vh; display:flex; flex-direction:column;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <strong id="pdfModalTitle">Report Preview</strong>
+      <div style="display:flex; gap:6px;">
+        <button class="btn btn-primary btn-sm" onclick="printPreviewFrame()">🖨 Print / Save PDF</button>
+        <button class="btn btn-soft btn-sm" onclick="document.getElementById('pdfModal').classList.remove('open')">✕</button>
+      </div>
+    </div>
+    <iframe id="pdfFrame" style="width:100%; height:65vh; border:1px solid var(--border); border-radius:10px;"></iframe>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const SYNC_ENDPOINT = "https://script.google.com/macros/s/AKfycbztfCBRZq-GEFdFEGLZvcNdHZNQ65alqAVGCg_yKGN7z8UyHzdWNHHaQ6Fm-_hQ3TbLrA/exec";
+
+  (function setupPWA() {
+    const manifest = {
+      name: "TREND INSTITUTE — Class Manager",
+      short_name: "TREND Class",
+      start_url: ".",
+      display: "standalone",
+      background_color: "#0f172a",
+      theme_color: "#0f172a",
+      icons: [
+        {
+          src: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='40' fill='%230f172a'/><polygon points='96,34 162,150 30,150' fill='none' stroke='%2360a5fa' stroke-width='12'/><circle cx='96' cy='112' r='16' fill='%2360a5fa'/></svg>",
+          sizes: "192x192",
+          type: "image/svg+xml"
+        }
+      ]
+    };
+    const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+    const link = document.createElement('link');
+    link.rel = 'manifest';
+    link.href = URL.createObjectURL(blob);
+    document.head.appendChild(link);
+  })();
+
+  let deferredPrompt = null;
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    document.getElementById('installBanner').classList.add('show');
+  });
+
+  function triggerInstall() {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(() => {
+      deferredPrompt = null;
+      document.getElementById('installBanner').classList.remove('show');
+    });
+  }
+
+  const STORAGE_KEY = 'TREND_INSTITUTE_APP_V6';
+
+  const defaultState = {
+    instituteName: 'TREND INSTITUTE',
+    logoDataUrl: '',
+    syncUrl: SYNC_ENDPOINT,
+    classes: [
+      { id: 'g10', name: 'Grade 10 (10 වසර)', prefix: '2028' },
+      { id: 'g11', name: 'Grade 11 (11 වසර)', prefix: '2027' }
+    ],
+    operators: [
+      { id: 'op1', name: 'Main Teacher', role: 'Teacher', pin: '1111' },
+      { id: 'op2', name: 'Supporter 01', role: 'Supporter', pin: '2222' },
+      { id: 'op3', name: 'Supporter 02', role: 'Supporter', pin: '3333' }
+    ],
+    session: { type: 'staff', operatorId: 'op1' },
+    students: [],
+    theoryAttendance: {},
+    paperAttendance: {},
+    fees: {},
+    marks: {}
+  };
+
+  let state = loadState();
+  let selectedRoleKey = 'op1';
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return JSON.parse(JSON.stringify(defaultState));
+      const parsed = JSON.parse(raw);
+      return {
+        ...JSON.parse(JSON.stringify(defaultState)),
+        ...parsed,
+        syncUrl: parsed.syncUrl || SYNC_ENDPOINT
+      };
+    } catch {
+      return JSON.parse(JSON.stringify(defaultState));
+    }
+  }
+
+  function getActiveSyncUrl() {
+    return (state.syncUrl || SYNC_ENDPOINT).trim();
+  }
+
+  function saveState(pushCloud = true) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    if (pushCloud && getActiveSyncUrl()) {
+      pushToCloud();
+    }
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2300);
+  }
+
+  async function pushToCloud() {
+    const url = getActiveSyncUrl();
+    if (!url) return;
+    const dot = document.getElementById('syncDot');
+    const lbl = document.getElementById('syncLabel');
+    lbl.textContent = 'Saving...';
+    try {
+      await fetch(url, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ key: 'TREND_STATE', value: state })
+      });
+      dot.style.background = '#22c55e';
+      lbl.textContent = 'Cloud Synced';
+    } catch {
+      dot.style.background = '#f59e0b';
+      lbl.textContent = 'Saved Offline';
+    }
+  }
+
+  async function syncFromCloud(silent = false) {
+    const url = getActiveSyncUrl();
+    if (!url) {
+      if (!silent) showToast('Sync URL එකක් සොයාගත නොහැක');
+      return;
+    }
+    const dot = document.getElementById('syncDot');
+    const lbl = document.getElementById('syncLabel');
+    lbl.textContent = 'Syncing...';
+    try {
+      const res = await fetch(url);
+      const json = await res.json();
+      if (json && json.status === 'ok' && json.data && json.data.TREND_STATE) {
+        const remote = typeof json.data.TREND_STATE === 'string'
+          ? JSON.parse(json.data.TREND_STATE)
+          : json.data.TREND_STATE;
+        const currentSession = state.session;
+        state = {
+          ...state,
+          ...remote,
+          syncUrl: remote.syncUrl || url,
+          session: currentSession
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        refreshAllUI();
+        dot.style.background = '#22c55e';
+        lbl.textContent = 'Cloud Synced';
+        if (!silent) showToast('Cloud දත්ත සාර්ථකව යාවත්කාලීන විය');
+      } else {
+        dot.style.background = '#22c55e';
+        lbl.textContent = 'Live Ready';
+      }
+    } catch {
+      dot.style.background = '#f59e0b';
+      lbl.textContent = 'Offline / Retry';
+      if (!silent) showToast('Cloud සම්බන්ධතාවය පරීක්ෂා කරන්න');
+    }
+  }
+
+  function isStudentSession() {
+    return state.session && state.session.type === 'student';
+  }
+
+  function getActiveOperator() {
+    const id = state.session?.operatorId || 'op1';
+    return state.operators.find(o => o.id === id) || state.operators[0];
+  }
+
+  function getLoggedInStudent() {
+    if (!isStudentSession()) return null;
+    return state.students.find(s => s.id === state.session.studentId) || null;
+  }
+
+  function openLoginModal(forceStudentDefault = false) {
+    if (forceStudentDefault || isStudentSession()) {
+      selectedRoleKey = 'student';
+    } else {
+      selectedRoleKey = getActiveOperator().id;
+    }
+
+    document.getElementById('modalPinInput').value = '';
+    document.getElementById('modalStudentIndex').value = '';
+    document.getElementById('modalStudentPassword').value = '';
+    renderModalRoles();
+    toggleLoginFields();
+    document.getElementById('loginModal').classList.add('open');
+  }
+
+  function closeLoginModal() {
+    document.getElementById('loginModal').classList.remove('open');
+  }
+
+  function renderModalRoles() {
+    const box = document.getElementById('modalRoleList');
+    const staffItems = state.operators.map(op => `
+      <div class="op-choice ${selectedRoleKey === op.id ? 'selected' : ''}" onclick="selectRoleKey('${op.id}')">
+        <div>
+          <div style="font-weight:700; font-size:13px;">${op.name}</div>
+          <div style="font-size:11px; color:var(--muted);">${op.role} (PIN)</div>
+        </div>
+        <span>${selectedRoleKey === op.id ? '🔘' : '⚪'}</span>
+      </div>
+    `).join('');
+
+    const studentItem = `
+      <div class="op-choice ${selectedRoleKey === 'student' ? 'selected' : ''}" onclick="selectRoleKey('student')">
+        <div>
+          <div style="font-weight:700; font-size:13px;">🎓 Student</div>
+          <div style="font-size:11px; color:var(--muted);">Index & Password</div>
+        </div>
+        <span>${selectedRoleKey === 'student' ? '🔘' : '⚪'}</span>
+      </div>
+    `;
+
+    box.innerHTML = staffItems + studentItem;
+  }
+
+  function selectRoleKey(key) {
+    selectedRoleKey = key;
+    renderModalRoles();
+    toggleLoginFields();
+  }
+
+  function toggleLoginFields() {
+    const isSt = selectedRoleKey === 'student';
+    document.getElementById('staffLoginFields').style.display = isSt ? 'none' : 'block';
+    document.getElementById('studentLoginFields').style.display = isSt ? 'block' : 'none';
+  }
+
+  function confirmLogin() {
+    if (selectedRoleKey === 'student') {
+      const idxInput = document.getElementById('modalStudentIndex').value.trim();
+      const passInput = document.getElementById('modalStudentPassword').value.trim();
+      const st = state.students.find(
+        s => String(s.indexNo).trim() === idxInput && String(s.password || '').trim() === passInput
+      );
+      if (!st) {
+        showToast('❌ වැරදි Index අංකයක් හෝ Password එකකි');
+        return;
+      }
+      state.session = { type: 'student', studentId: st.id };
+      saveState(false);
+      closeLoginModal();
+      refreshAllUI();
+      showToast(`✓ Welcome, ${st.name}`);
+    } else {
+      const op = state.operators.find(o => o.id === selectedRoleKey);
+      const pin = document.getElementById('modalPinInput').value.trim();
+      if (!op || pin !== op.pin) {
+        showToast('❌ වැරදි PIN අංකයකි (Wrong PIN)');
+        return;
+      }
+      state.session = { type: 'staff', operatorId: op.id };
+      saveState(false);
+      closeLoginModal();
+      refreshAllUI();
+      showToast(`✓ Logged in as ${op.name}`);
+    }
+  }
+
+  function switchTab(tab) {
+    if (isStudentSession()) return;
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById(`sec-${tab}`).classList.add('active');
+    document.querySelectorAll('.nav-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.tab === tab);
+    });
+
+    if (tab === 'register') renderStudents();
+    if (tab === 'attendance') renderAttendance();
+    if (tab === 'fees') renderFees();
+    if (tab === 'marks') renderMarks();
+    if (tab === 'reports') renderSpreadsheet();
+    if (tab === 'settings') renderSettings();
+  }
+
+  function handleLogoClick() {
+    if (!isStudentSession()) switchTab('settings');
+  }
+
+  function updateHeaderUI() {
+    document.getElementById('headerInstituteName').textContent = state.instituteName;
+    if (state.logoDataUrl) {
+      document.getElementById('logoBox').innerHTML = `<img src="${state.logoDataUrl}" alt="Logo" />`;
+    }
+
+    if (isStudentSession()) {
+      const st = getLoggedInStudent();
+      document.getElementById('activeSessionLabel').textContent = st ? `Student: ${st.name} (${st.indexNo})` : 'Student';
+      document.getElementById('headerSettingsBtn').style.display = 'none';
+      document.getElementById('staffContent').style.display = 'none';
+      document.getElementById('staffBottomNav').classList.add('hidden');
+      document.getElementById('studentPortalContent').style.display = 'block';
+      renderStudentPortal();
+    } else {
+      const op = getActiveOperator();
+      document.getElementById('activeSessionLabel').textContent = `${op.name} (${op.role})`;
+      document.getElementById('headerSettingsBtn').style.display = 'inline-flex';
+      document.getElementById('staffContent').style.display = 'block';
+      document.getElementById('staffBottomNav').classList.remove('hidden');
+      document.getElementById('studentPortalContent').style.display = 'none';
+    }
+  }
+
+  function renderStudentPortal() {
+    const st = getLoggedInStudent();
+    const box = document.getElementById('studentPortalContent');
+    if (!st) {
+      box.innerHTML = `<div class="card">Student record not found. Please log in again.</div>`;
+      return;
+    }
+
+    const cls = state.classes.find(c => c.id === st.gradeId);
+
+    const theoryRecs = Object.keys(state.theoryAttendance)
+      .sort()
+      .map(d => ({ date: d, status: state.theoryAttendance[d]?.[st.id]?.status }))
+      .filter(x => x.status);
+
+    const paperRecs = [];
+    Object.keys(state.paperAttendance).sort().forEach(m => {
+      const rec = state.paperAttendance[m]?.[st.id];
+      if (rec) {
+        const wks = ['w1', 'w2', 'w3', 'w4']
+          .map((w, i) => rec[w]?.status ? `W${i + 1}: ${rec[w].status}${rec[w].date ? ' (' + rec[w].date + ')' : ''}` : null)
+          .filter(Boolean);
+        if (wks.length) paperRecs.push({ month: m, summary: wks.join(' • ') });
+      }
+    });
+
+    const feeRecs = [];
+    Object.keys(state.fees).sort().forEach(m => {
+      const f = state.fees[m]?.[st.id];
+      if (f) {
+        const parts = [];
+        if (f.theory) parts.push(`Theory: ${f.theory}`);
+        const wks = ['w1', 'w2', 'w3', 'w4'].map((w, i) => f[w] ? `W${i + 1}: ${f[w]}` : null).filter(Boolean);
+        if (wks.length) parts.push(`Paper: ${wks.join(', ')}`);
+        if (parts.length) feeRecs.push({ month: m, summary: parts.join(' | ') });
+      }
+    });
+
+    const myMarks = state.marks[st.id] || [];
+
+    box.innerHTML = `
+      <div class="card">
+        <div class="card-title">
+          <span>🎓 My Profile / මගේ තොරතුරු</span>
+          <span class="badge badge-index">${st.indexNo}</span>
+        </div>
+        <div style="font-size:16px; font-weight:800;">${st.name}</div>
+        <div class="student-meta">${cls ? cls.name : ''} • ${st.track} • 📞 ${st.phone}</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>📅 My Attendance (මගේ පැමිණීම)</span></div>
+        <div style="font-size:12px; font-weight:700; margin-bottom:6px;">Theory Class Dates:</div>
+        ${theoryRecs.length
+          ? `<div class="info-box">${theoryRecs.map(r => `<b>${r.date}</b>: ${r.status}`).join(' <br/> ')}</div>`
+          : `<div class="info-box" style="color:var(--muted);">No Theory attendance recorded yet.</div>`}
+
+        <div style="font-size:12px; font-weight:700; margin:10px 0 6px;">Paper Class Weekly (W1–W4):</div>
+        ${paperRecs.length
+          ? paperRecs.map(r => `<div class="info-box"><b>${r.month}</b><br/>${r.summary}</div>`).join('')
+          : `<div class="info-box" style="color:var(--muted);">No Paper attendance recorded yet.</div>`}
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>💳 My Class Fees (මගේ පන්ති ගාස්තු)</span></div>
+        ${feeRecs.length
+          ? feeRecs.map(r => `<div class="info-box"><b>${r.month}</b><br/>${r.summary}</div>`).join('')
+          : `<div class="info-box" style="color:var(--muted);">No fee records yet.</div>`}
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>🏆 My Paper Marks (මගේ ලකුණු)</span></div>
+        ${myMarks.length
+          ? myMarks.map(m => `<div class="info-box" style="display:flex; justify-content:space-between;"><span><b>${m.title}</b> (${m.date})</span><b>${m.score}</b></div>`).join('')
+          : `<div class="info-box" style="color:var(--muted);">No marks recorded yet.</div>`}
+      </div>
+    `;
+  }
+
+  function populateGradeSelects() {
+    const classOptions = state.classes.map(c => `<option value="${c.id}">${c.name} (${c.prefix}xxx)</option>`).join('');
+    document.getElementById('regGrade').innerHTML = classOptions;
+    document.getElementById('attGrade').innerHTML = classOptions;
+    document.getElementById('feeGrade').innerHTML = classOptions;
+    document.getElementById('marksGrade').innerHTML = classOptions;
+    document.getElementById('repGrade').innerHTML = `<option value="ALL">All Classes</option>` + classOptions;
+    document.getElementById('filterGrade').innerHTML = `<option value="ALL">All Classes</option>` + classOptions;
+    updateNextIndexPreview();
+  }
+
+  function generateNextIndex(gradeId) {
+    const cls = state.classes.find(c => c.id === gradeId) || state.classes[0];
+    const prefix = cls.prefix;
+    let maxSeq = 0;
+    state.students.forEach(s => {
+      if (s.gradeId === gradeId && String(s.indexNo).startsWith(prefix)) {
+        const tail = parseInt(String(s.indexNo).slice(4), 10);
+        if (!isNaN(tail) && tail > maxSeq) maxSeq = tail;
+      }
+    });
+    return `${prefix}${String(maxSeq + 1).padStart(3, '0')}`;
+  }
+
+  function updateNextIndexPreview() {
+    const gradeId = document.getElementById('regGrade').value;
+    document.getElementById('nextIndexPreview').textContent = generateNextIndex(gradeId);
+  }
+
+  function convertToSevenDigits(studentId) {
+    const st = state.students.find(s => s.id === studentId);
+    if (!st) return;
+    const raw = String(st.indexNo);
+    if (raw.length === 7) return;
+    const prefix = raw.slice(0, 4);
+    const tail = raw.slice(4).padStart(3, '0');
+    st.indexNo = `${prefix}${tail}`;
+    saveState();
+    renderStudents();
+    showToast(`✓ Index updated to ${st.indexNo}`);
+  }
+
+  function registerStudent() {
+    const name = document.getElementById('regName').value.trim();
+    const phone = document.getElementById('regPhone').value.trim();
+    const gradeId = document.getElementById('regGrade').value;
+    const track = document.getElementById('regTrack').value;
+    let password = document.getElementById('regPassword').value.trim();
+
+    if (!name || !phone) {
+      showToast('නම සහ WhatsApp අංකය ඇතුළත් කරන්න');
+      return;
+    }
+
+    if (!password) {
+      password = String(Math.floor(1000 + Math.random() * 9000));
+    }
+
+    const indexNo = generateNextIndex(gradeId);
+    const student = {
+      id: 'st_' + Date.now(),
+      indexNo,
+      password,
+      name,
+      phone,
+      gradeId,
+      track,
+      createdAt: new Date().toISOString().slice(0, 10),
+      createdBy: getActiveOperator().name
+    };
+
+    state.students.push(student);
+    saveState();
+
+    document.getElementById('regName').value = '';
+    document.getElementById('regPhone').value = '';
+    document.getElementById('regPassword').value = '';
+    updateNextIndexPreview();
+    renderStudents();
+
+    const box = document.getElementById('justRegisteredBox');
+    box.style.display = 'block';
+    document.getElementById('justRegText').textContent =
+      `✓ ${student.name} | Index: ${student.indexNo} | Password: ${student.password}`;
+    document.getElementById('justRegWaIndex').onclick = () => sendIndexWhatsApp(student.id);
+    document.getElementById('justRegWaFull').onclick = () => sendFullWhatsApp(student.id);
+
+    showToast(`✓ Registered ${student.name} (${student.indexNo})`);
+  }
+
+  function updateStudentPassword(studentId, newPass) {
+    const st = state.students.find(s => s.id === studentId);
+    if (!st || !newPass.trim()) return;
+    st.password = newPass.trim();
+    saveState();
+    renderStudents();
+    showToast('✓ Password updated');
+  }
+
+  function deleteStudent(id) {
+    if (!confirm('මෙම සිසුවාගේ දත්ත ඉවත් කරන්නද?')) return;
+    state.students = state.students.filter(s => s.id !== id);
+    saveState();
+    renderStudents();
+    showToast('සිසුවා ඉවත් කරන ලදී');
+  }
+
+  function renderStudents() {
+    const filterGrade = document.getElementById('filterGrade').value;
+    const q = document.getElementById('searchStudent').value.trim().toLowerCase();
+    const list = state.students.filter(s => {
+      const matchGrade = filterGrade === 'ALL' || s.gradeId === filterGrade;
+      const matchQuery = !q || s.name.toLowerCase().includes(q) || String(s.indexNo).includes(q);
+      return matchGrade && matchQuery;
+    });
+
+    document.getElementById('studentCount').textContent = list.length;
+    const container = document.getElementById('studentList');
+
+    if (list.length === 0) {
+      container.innerHTML = `<div style="text-align:center; color:var(--muted); padding:20px; font-size:13px;">සිසුන් ඇතුළත් කර නොමැත.</div>`;
+      return;
+    }
+
+    container.innerHTML = list.map(s => {
+      const cls = state.classes.find(c => c.id === s.gradeId);
+      const isSixDigit = String(s.indexNo).length < 7;
+      return `
+        <div class="student-item">
+          <div class="student-top">
+            <div>
+              <div class="student-name">${s.name}</div>
+              <div class="student-meta">${cls ? cls.name : ''} • 📞 ${s.phone}</div>
+            </div>
+            <div style="text-align:right;">
+              <span class="badge badge-index">${s.indexNo}</span>
+              <span class="badge badge-pass">Pass: ${s.password || '-'}</span><br/>
+              <span class="badge badge-track" style="margin-top:4px;">${s.track}</span>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:6px; margin-top:8px;">
+            <input type="text" placeholder="Change Login Password" style="padding:6px 9px; font-size:12px;"
+              onchange="updateStudentPassword('${s.id}', this.value)" />
+          </div>
+
+          ${isSixDigit ? `<button class="btn btn-soft btn-sm" style="margin-top:8px; width:100%;" onclick="convertToSevenDigits('${s.id}')">🔢 Index 7කට වෙනස් කරන්න (Convert to 7-Digit)</button>` : ''}
+
+          <div class="wa-actions">
+            <button class="btn btn-wa btn-sm" onclick="sendIndexWhatsApp('${s.id}')">📲 Index & Login WhatsApp</button>
+            <button class="btn btn-wa-outline btn-sm" onclick="sendFullWhatsApp('${s.id}')">📄 සම්පූර්ණ විස්තර WhatsApp</button>
+          </div>
+          <div style="text-align:right; margin-top:6px;">
+            <button onclick="deleteStudent('${s.id}')" style="border:none; background:none; color:var(--danger); font-size:11px; cursor:pointer;">Delete</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function formatPhone(phone) {
+    let clean = String(phone).replace(/\D/g, '');
+    if (clean.startsWith('0')) clean = '94' + clean.slice(1);
+    return clean;
+  }
+
+  function sendIndexWhatsApp(studentId) {
+    const s = state.students.find(st => st.id === studentId);
+    if (!s) return;
+    const cls = state.classes.find(c => c.id === s.gradeId);
+    const msg =
+      `*${state.instituteName} - ගණිතය පන්තිය*
+
+` +
+      `නම: ${s.name}
+` +
+      `පන්තිය: ${cls ? cls.name : ''} (${s.track})
+` +
+      `විභාග අංකය (Index No): *${s.indexNo}*
+` +
+      `Portal Password: *${s.password || ''}*
+
+` +
+      `Keep it safe! Good luck with your studies.`;
+
+    window.open(`https://wa.me/${formatPhone(s.phone)}?text=${encodeURIComponent(msg)}`, '_blank');
+  }
+
+  function sendFullWhatsApp(studentId) {
+    const s = state.students.find(st => st.id === studentId);
+    if (!s) return;
+    const cls = state.classes.find(c => c.id === s.gradeId);
+
+    const theoryDates = [];
+    Object.keys(state.theoryAttendance).sort().forEach(date => {
+      const rec = state.theoryAttendance[date]?.[s.id];
+      if (rec && rec.status) theoryDates.push(`${date} (${rec.status})`);
+    });
+
+    const paperAttLines = [];
+    Object.keys(state.paperAttendance).sort().forEach(month => {
+      const mRec = state.paperAttendance[month]?.[s.id];
+      if (mRec) {
+        const weeks = ['w1', 'w2', 'w3', 'w4']
+          .filter(w => mRec[w]?.status)
+          .map(w => `${w.toUpperCase()}: ${mRec[w].status}${mRec[w].date ? ' [' + mRec[w].date + ']' : ''}`);
+        if (weeks.length) paperAttLines.push(`${month} -> ${weeks.join(', ')}`);
+      }
+    });
+
+    const feeLines = [];
+    Object.keys(state.fees).sort().forEach(month => {
+      const f = state.fees[month]?.[s.id];
+      if (f) {
+        const parts = [];
+        if (f.theory) parts.push(`Theory: ${f.theory}`);
+        const pw = ['w1', 'w2', 'w3', 'w4'].filter(w => f[w]).map(w => `${w.toUpperCase()}:${f[w]}`);
+        if (pw.length) parts.push(`Paper(${pw.join(', ')})`);
+        if (parts.length) feeLines.push(`${month} -> ${parts.join(' | ')}`);
+      }
+    });
+
+    const studentMarks = state.marks[s.id] || [];
+    const marksLines = studentMarks.map(m => `${m.title} (${m.date}): ${m.score}`);
+
+    const msg =
+      `*${state.instituteName} - සම්පූර්ණ ප්‍රගති වාර්තාව*
+
+` +
+      `👤 නම: ${s.name}
+` +
+      `🔢 Index No: *${s.indexNo}*
+` +
+      `📚 පන්තිය: ${cls ? cls.name : ''} (${s.track})
+
+` +
+      `📅 *Theory පැමිණි දින:*
+${theoryDates.length ? theoryDates.join(', ') : 'සටහන් නොමැත'}
+
+` +
+      `📝 *Paper Class පැමිණීම (W1-W4):*
+${paperAttLines.length ? paperAttLines.join('
+') : 'සටහන් නොමැත'}
+
+` +
+      `💳 *පන්ති ගාස්තු (මාසික විස්තර):*
+${feeLines.length ? feeLines.join('
+') : 'සටහන් නොමැත'}
+
+` +
+      `🏆 *Paper ලකුණු:*
+${marksLines.length ? marksLines.join('
+') : 'සටහන් නොමැත'}
+
+` +
+      `Keep up the great work! - ${state.instituteName}`;
+
+    window.open(`https://wa.me/${formatPhone(s.phone)}?text=${encodeURIComponent(msg)}`, '_blank');
+  }
+
+  function toggleAttMode() {
+    const type = document.getElementById('attType').value;
+    document.getElementById('attTheoryDateRow').style.display = type === 'theory' ? 'grid' : 'none';
+    document.getElementById('bulkAttRow').style.display = type === 'theory' ? 'grid' : 'none';
+    document.getElementById('attPaperMonthRow').style.display = type === 'paper' ? 'grid' : 'none';
+    renderAttendance();
+  }
+
+  function renderAttendance() {
+    const gradeId = document.getElementById('attGrade').value;
+    const type = document.getElementById('attType').value;
+    const students = state.students.filter(s => {
+      if (s.gradeId !== gradeId) return false;
+      if (type === 'theory') return s.track === 'Theory Class' || s.track === 'Both';
+      return s.track === 'Paper Class' || s.track === 'Both';
+    });
+
+    const container = document.getElementById('attendanceList');
+    let pCount = 0, lCount = 0, aCount = 0;
+
+    if (students.length === 0) {
+      document.getElementById('statPresent').textContent = 0;
+      document.getElementById('statLate').textContent = 0;
+      document.getElementById('statAbsent').textContent = 0;
+      container.innerHTML = `<div class="card" style="text-align:center; color:var(--muted); font-size:13px;">මෙම පන්තිය සඳහා සිසුන් නොමැත.</div>`;
+      return;
+    }
+
+    if (type === 'theory') {
+      const date = document.getElementById('attDate').value;
+      const dayMap = state.theoryAttendance[date] || {};
+
+      container.innerHTML = students.map(s => {
+        const rec = dayMap[s.id]?.status || 'Absent';
+        if (rec === 'Present') pCount++;
+        else if (rec === 'Late') lCount++;
+        else aCount++;
+
+        return `
+          <div class="student-item">
+            <div class="student-top">
+              <div>
+                <div class="student-name">${s.name}</div>
+                <div class="student-meta">${s.indexNo} • ${s.track}</div>
+              </div>
+              <span class="badge badge-index">${rec}</span>
+            </div>
+            <div class="bulk-row">
+              <button class="chip-toggle ${rec === 'Present' ? 'present' : ''}" onclick="setTheoryAtt('${s.id}', 'Present')">✓ Present</button>
+              <button class="chip-toggle ${rec === 'Late' ? 'late' : ''}" onclick="setTheoryAtt('${s.id}', 'Late')">⏰ Late</button>
+              <button class="chip-toggle ${rec === 'Absent' ? 'absent' : ''}" onclick="setTheoryAtt('${s.id}', 'Absent')">✕ Absent</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    } else {
+      const month = document.getElementById('attPaperMonth').value;
+      const monthMap = state.paperAttendance[month] || {};
+
+      container.innerHTML = students.map(s => {
+        const mRec = monthMap[s.id] || {};
+        ['w1', 'w2', 'w3', 'w4'].forEach(w => {
+          if (mRec[w]?.status === 'Present') pCount++;
+          else if (mRec[w]?.status === 'Absent') aCount++;
+        });
+
+        return `
+          <div class="student-item">
+            <div class="student-top">
+              <div>
+                <div class="student-name">${s.name}</div>
+                <div class="student-meta">${s.indexNo} • Paper Attendance (${month})</div>
+              </div>
+            </div>
+            <div class="week-grid">
+              ${['w1', 'w2', 'w3', 'w4'].map((w, idx) => {
+                const st = mRec[w]?.status || '';
+                const clsName = st === 'Present' ? 'present' : st === 'Absent' ? 'absent' : '';
+                const icon = st === 'Present' ? '✓' : st === 'Absent' ? '✕' : '—';
+                const dt = mRec[w]?.date ? `<div style="font-size:9px; font-weight:500;">${mRec[w].date.slice(5)}</div>` : '';
+                return `
+                  <div class="chip-toggle ${clsName}" onclick="cyclePaperAtt('${s.id}', '${w}')">
+                    W${idx + 1}: ${icon}${dt}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('statPresent').textContent = pCount;
+    document.getElementById('statLate').textContent = lCount;
+    document.getElementById('statAbsent').textContent = aCount;
+  }
+
+  function setTheoryAtt(studentId, status) {
+    const date = document.getElementById('attDate').value;
+    if (!state.theoryAttendance[date]) state.theoryAttendance[date] = {};
+    state.theoryAttendance[date][studentId] = { status, by: getActiveOperator().name };
+    saveState();
+    renderAttendance();
+  }
+
+  function markAllAttendance(status) {
+    const gradeId = document.getElementById('attGrade').value;
+    const date = document.getElementById('attDate').value;
+    if (!state.theoryAttendance[date]) state.theoryAttendance[date] = {};
+    state.students
+      .filter(s => s.gradeId === gradeId && (s.track === 'Theory Class' || s.track === 'Both'))
+      .forEach(s => {
+        state.theoryAttendance[date][s.id] = { status, by: getActiveOperator().name };
+      });
+    saveState();
+    renderAttendance();
+    showToast(`✓ Marked all ${status}`);
+  }
+
+  function quickMarkPresent() {
+    const idx = document.getElementById('quickAttIndex').value.trim();
+    if (!idx) return;
+    const st = state.students.find(s => String(s.indexNo) === idx);
+    if (!st) {
+      showToast('❌ Index අංකය හමු නොවීය');
+      return;
+    }
+    setTheoryAtt(st.id, 'Present');
+    document.getElementById('quickAttIndex').value = '';
+    showToast(`✓ ${st.name} Present`);
+  }
+
+  function cyclePaperAtt(studentId, weekKey) {
+    const month = document.getElementById('attPaperMonth').value;
+    if (!state.paperAttendance[month]) state.paperAttendance[month] = {};
+    if (!state.paperAttendance[month][studentId]) state.paperAttendance[month][studentId] = {};
+
+    const cur = state.paperAttendance[month][studentId][weekKey]?.status || '';
+    const next = cur === '' ? 'Present' : cur === 'Present' ? 'Absent' : '';
+    const today = new Date().toISOString().slice(0, 10);
+
+    state.paperAttendance[month][studentId][weekKey] = next
+      ? { status: next, date: today, by: getActiveOperator().name }
+      : { status: '', date: '' };
+
+    saveState();
+    renderAttendance();
+  }
+
+  function nextFeeStatus(cur) {
+    if (!cur || cur === 'Unpaid') return 'Paid';
+    if (cur === 'Paid') return 'Partial';
+    return 'Unpaid';
+  }
+
+  function renderFees() {
+    const gradeId = document.getElementById('feeGrade').value;
+    const month = document.getElementById('feeMonth').value;
+    const students = state.students.filter(s => s.gradeId === gradeId);
+    const monthMap = state.fees[month] || {};
+    const container = document.getElementById('feesList');
+
+    if (students.length === 0) {
+      container.innerHTML = `<div class="card" style="text-align:center; color:var(--muted); font-size:13px;">සිසුන් ඇතුළත් කර නොමැත.</div>`;
+      return;
+    }
+
+    container.innerHTML = students.map(s => {
+      const f = monthMap[s.id] || {};
+      const showTheory = s.track === 'Theory Class' || s.track === 'Both';
+      const showPaper = s.track === 'Paper Class' || s.track === 'Both';
+      const tStatus = f.theory || 'Unpaid';
+
+      return `
+        <div class="student-item">
+          <div class="student-top">
+            <div>
+              <div class="student-name">${s.name}</div>
+              <div class="student-meta">${s.indexNo} • ${s.track}</div>
+            </div>
+            <span class="badge badge-index">${month}</span>
+          </div>
+
+          ${showTheory ? `
+            <div style="margin-top:8px;">
+              <div class="chip-toggle ${tStatus.toLowerCase()}" onclick="toggleTheoryFee('${s.id}')">
+                Theory Class Fee: <b>${tStatus}</b>
+              </div>
+            </div>
+          ` : ''}
+
+          ${showPaper ? `
+            <div style="margin-top:8px;">
+              <div style="font-size:11px; color:var(--muted); font-weight:600; margin-bottom:4px;">Paper Class Weekly Fees (W1–W4):</div>
+              <div class="week-grid">
+                ${['w1', 'w2', 'w3', 'w4'].map((w, idx) => {
+                  const st = f[w] || 'Unpaid';
+                  return `
+                    <div class="chip-toggle ${st.toLowerCase()}" onclick="togglePaperWeekFee('${s.id}', '${w}')">
+                      W${idx + 1}<br/>${st}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }).join('');
+  }
+
+  function toggleTheoryFee(studentId) {
+    const month = document.getElementById('feeMonth').value;
+    if (!state.fees[month]) state.fees[month] = {};
+    if (!state.fees[month][studentId]) state.fees[month][studentId] = {};
+    state.fees[month][studentId].theory = nextFeeStatus(state.fees[month][studentId].theory);
+    saveState();
+    renderFees();
+  }
+
+  function togglePaperWeekFee(studentId, weekKey) {
+    const month = document.getElementById('feeMonth').value;
+    if (!state.fees[month]) state.fees[month] = {};
+    if (!state.fees[month][studentId]) state.fees[month][studentId] = {};
+    state.fees[month][studentId][weekKey] = nextFeeStatus(state.fees[month][studentId][weekKey]);
+    saveState();
+    renderFees();
+  }
+
+  function renderMarks() {
+    const gradeId = document.getElementById('marksGrade').value;
+    const title = document.getElementById('paperTitle').value.trim() || 'Paper 01';
+    const students = state.students.filter(s => s.gradeId === gradeId && (s.track === 'Paper Class' || s.track === 'Both'));
+    const container = document.getElementById('marksList');
+
+    if (students.length === 0) {
+      container.innerHTML = `<div class="card" style="text-align:center; color:var(--muted); font-size:13px;">Paper Class සිසුන් නොමැත.</div>`;
+      return;
+    }
+
+    container.innerHTML = students.map(s => {
+      const list = state.marks[s.id] || [];
+      const existing = list.find(m => m.title === title);
+      return `
+        <div class="student-item" style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+          <div>
+            <div class="student-name">${s.name}</div>
+            <div class="student-meta">${s.indexNo} • History: ${list.map(m => `${m.title}: ${m.score}`).join(', ') || 'None'}</div>
+          </div>
+          <div style="width:95px; flex-shrink:0;">
+            <input type="number" min="0" max="100" placeholder="Marks" value="${existing ? existing.score : ''}"
+              onchange="saveStudentMark('${s.id}', this.value)" />
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function saveStudentMark(studentId, score) {
+    const title = document.getElementById('paperTitle').value.trim() || 'Paper 01';
+    if (!state.marks[studentId]) state.marks[studentId] = [];
+    const idx = state.marks[studentId].findIndex(m => m.title === title);
+    const entry = { title, score: score.trim(), date: new Date().toISOString().slice(0, 10), by: getActiveOperator().name };
+    if (idx >= 0) state.marks[studentId][idx] = entry;
+    else state.marks[studentId].push(entry);
+    saveState();
+    showToast('✓ Marks saved');
+  }
+
+  function generatePDFReport(mode) {
+    const gradeId = document.getElementById('repGrade').value;
+    const month = document.getElementById('repMonth').value;
+    const students = state.students.filter(s => gradeId === 'ALL' || s.gradeId === gradeId);
+    const clsName = gradeId === 'ALL' ? 'All Classes' : (state.classes.find(c => c.id === gradeId)?.name || '');
+
+    const titleMap = {
+      marks: 'Paper Class Marks Report (ලකුණු ලැයිස්තුව)',
+      attendance: 'Attendance Report (පැමිණීමේ වාර්තාව)',
+      both: 'Combined Marks & Attendance Report (ලකුණු සහ පැමිණීම)'
+    };
+
+    const rowsHtml = students.map((s, idx) => {
+      const theoryDays = Object.keys(state.theoryAttendance)
+        .filter(d => d.startsWith(month) && state.theoryAttendance[d]?.[s.id]?.status === 'Present').length;
+      const pAtt = state.paperAttendance[month]?.[s.id] || {};
+      const paperDays = ['w1', 'w2', 'w3', 'w4'].filter(w => pAtt[w]?.status === 'Present').length;
+      const marksText = (state.marks[s.id] || []).map(m => `${m.title}: <b>${m.score}</b>`).join(' | ') || '—';
+
+      return `
+        <tr>
+          <td>${idx + 1}</td>
+          <td><b>${s.indexNo}</b></td>
+          <td>${s.name}</td>
+          <td>${s.track}</td>
+          ${mode !== 'marks' ? `<td>Theory: ${theoryDays} days | Paper: ${paperDays}/4 wks</td>` : ''}
+          ${mode !== 'attendance' ? `<td>${marksText}</td>` : ''}
+        </tr>
+      `;
+    }).join('');
+
+    const docHtml = `
+      <!DOCTYPE html>
+      <html lang="si">
+      <head>
+        <meta charset="UTF-8" />
+        <title>${state.instituteName} - ${titleMap[mode]}</title>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Sinhala:wght@400;600;700&display=swap" rel="stylesheet">
+        <style>
+          body { font-family: 'Inter', 'Noto Sans Sinhala', sans-serif; padding: 24px; color: #0f172a; }
+          .head { border-bottom: 2px solid #0f172a; padding-bottom: 12px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; }
+          h1 { margin: 0; font-size: 20px; }
+          .sub { font-size: 13px; color: #475569; margin-top: 4px; }
+          table { width: 100%; border-collapse: collapse; font-size: 12px; }
+          th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
+          th { background: #f1f5f9; font-weight: 700; }
+        </style>
+      </head>
+      <body>
+        <div class="head">
+          <div>
+            <h1>${state.instituteName}</h1>
+            <div class="sub">${titleMap[mode]} • ${clsName} • Month: ${month}</div>
+          </div>
+          <div style="font-size:11px; color:#64748b;">Generated: ${new Date().toLocaleDateString()}</div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Index No</th>
+              <th>Student Name</th>
+              <th>Track</th>
+              ${mode !== 'marks' ? '<th>Attendance Summary</th>' : ''}
+              ${mode !== 'attendance' ? '<th>Paper Marks</th>' : ''}
+            </tr>
+          </thead>
+          <tbody>
+            ${rowsHtml || '<tr><td colspan="6">No records found</td></tr>'}
+          </tbody>
+        </table>
+      </body>
+      </html>
+    `;
+
+    const frame = document.getElementById('pdfFrame');
+    document.getElementById('pdfModalTitle').textContent = titleMap[mode];
+    document.getElementById('pdfModal').classList.add('open');
+    frame.srcdoc = docHtml;
+    frame.onload = () => {
+      try { frame.contentWindow.focus(); frame.contentWindow.print(); } catch (e) {}
+    };
+  }
+
+  function printPreviewFrame() {
+    const frame = document.getElementById('pdfFrame');
+    frame.contentWindow.focus();
+    frame.contentWindow.print();
+  }
+
+  function renderSpreadsheet() {
+    const month = document.getElementById('repMonth').value;
+    const body = document.getElementById('spreadsheetBody');
+    body.innerHTML = state.students.map(s => {
+      const cls = state.classes.find(c => c.id === s.gradeId)?.name || '';
+      const tAtt = Object.keys(state.theoryAttendance).filter(d => state.theoryAttendance[d]?.[s.id]?.status === 'Present').length;
+      const pAtt = state.paperAttendance[month]?.[s.id] || {};
+      const pAttCount = ['w1', 'w2', 'w3', 'w4'].filter(w => pAtt[w]?.status === 'Present').length;
+      const f = state.fees[month]?.[s.id] || {};
+      const pw = ['w1', 'w2', 'w3', 'w4'].map(w => f[w] || '-').join('/');
+      const mText = (state.marks[s.id] || []).map(m => `${m.title}:${m.score}`).join('; ') || '-';
+
+      return `
+        <tr>
+          <td><b>${s.indexNo}</b></td>
+          <td>${s.password || '-'}</td>
+          <td>${s.name}</td>
+          <td>${cls}</td>
+          <td>${s.track}</td>
+          <td>${s.phone}</td>
+          <td>${tAtt} days</td>
+          <td>${pAttCount}/4 wks</td>
+          <td>${f.theory || 'Unpaid'}</td>
+          <td>${pw}</td>
+          <td>${mText}</td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function downloadCSV() {
+    const month = document.getElementById('repMonth').value;
+    const headers = ['IndexNo', 'Password', 'Name', 'Class', 'Track', 'WhatsApp', 'TheoryPresentDays', 'PaperWeeksPresent', 'TheoryFee', 'PaperW1_W4', 'Marks'];
+    const rows = state.students.map(s => {
+      const cls = state.classes.find(c => c.id === s.gradeId)?.name || '';
+      const tAtt = Object.keys(state.theoryAttendance).filter(d => state.theoryAttendance[d]?.[s.id]?.status === 'Present').length;
+      const pAtt = state.paperAttendance[month]?.[s.id] || {};
+      const pAttCount = ['w1', 'w2', 'w3', 'w4'].filter(w => pAtt[w]?.status === 'Present').length;
+      const f = state.fees[month]?.[s.id] || {};
+      const pw = ['w1', 'w2', 'w3', 'w4'].map(w => f[w] || '-').join('/');
+      const mText = (state.marks[s.id] || []).map(m => `${m.title}:${m.score}`).join('; ');
+      return [s.indexNo, s.password || '', s.name, cls, s.track, s.phone, tAtt, `${pAttCount}/4`, f.theory || 'Unpaid', pw, mText]
+        .map(v => `"${String(v).replace(/"/g, '""')}"`).join(',');
+    });
+
+    const csv = '﻿' + [headers.join(','), ...rows].join('
+');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `TREND_INSTITUTE_${month}.csv`;
+    a.click();
+  }
+
+  function renderSettings() {
+    document.getElementById('setInstName').value = state.instituteName;
+    document.getElementById('setSyncUrl').value = getActiveSyncUrl();
+    document.getElementById('operatorSettingsList').innerHTML = state.operators.map((op, i) => `
+      <div class="grid-2" style="margin-bottom:8px;">
+        <input type="text" id="opName_${i}" value="${op.name}" placeholder="Name" />
+        <input type="text" id="opPin_${i}" value="${op.pin}" maxlength="4" placeholder="4-Digit PIN" />
+      </div>
+    `).join('');
+  }
+
+  function handleLogoUpload(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      state.logoDataUrl = reader.result;
+      saveState();
+      updateHeaderUI();
+      showToast('✓ Logo updated');
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function saveBranding() {
+    const name = document.getElementById('setInstName').value.trim();
+    if (name) state.instituteName = name;
+    saveState();
+    updateHeaderUI();
+    showToast('✓ Branding saved');
+  }
+
+  function addNewClass() {
+    const name = document.getElementById('newClassName').value.trim();
+    const prefix = document.getElementById('newClassPrefix').value.trim();
+    if (!name || prefix.length !== 4) {
+      showToast('පන්තියේ නම සහ ඉලක්කම් 4ක Prefix එක ඇතුළත් කරන්න');
+      return;
+    }
+    state.classes.push({ id: 'cls_' + Date.now(), name, prefix });
+    saveState();
+    populateGradeSelects();
+    document.getElementById('newClassName').value = '';
+    document.getElementById('newClassPrefix').value = '';
+    showToast(`✓ Added ${name}`);
+  }
+
+  function saveOperators() {
+    state.operators.forEach((op, i) => {
+      const n = document.getElementById(`opName_${i}`).value.trim();
+      const p = document.getElementById(`opPin_${i}`).value.trim();
+      if (n) op.name = n;
+      if (p.length === 4) op.pin = p;
+    });
+    saveState();
+    updateHeaderUI();
+    showToast('✓ PINs updated');
+  }
+
+  function saveSyncUrl() {
+    state.syncUrl = document.getElementById('setSyncUrl').value.trim() || SYNC_ENDPOINT;
+    saveState(false);
+    syncFromCloud(false);
+  }
+
+  function copyAppsScript() {
+    const script = `const SHEET_NAME = "TREND_DATA";
+function getSheet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName(SHEET_NAME);
+  if (!sheet) {
+    sheet = ss.insertSheet(SHEET_NAME);
+    sheet.appendRow(["KEY", "JSON_DATA", "UPDATED_AT"]);
+  }
+  return sheet;
+}
+function doGet() {
+  const sheet = getSheet();
+  const data = sheet.getDataRange().getValues();
+  const result = {};
+  for (let i = 1; i < data.length; i++) {
+    if (data[i][0]) result[data[i][0]] = data[i][1];
+  }
+  return ContentService.createTextOutput(JSON.stringify({ status: "ok", data: result })).setMimeType(ContentService.MimeType.JSON);
+}
+function doPost(e) {
+  const body = JSON.parse(e.postData.contents);
+  const key = body.key || "TREND_STATE";
+  const payload = typeof body.value === "string" ? body.value : JSON.stringify(body.value);
+  const sheet = getSheet();
+  const data = sheet.getDataRange().getValues();
+  let row = -1;
+  for (let i = 1; i < data.length; i++) {
+    if (data[i][0] === key) { row = i + 1; break; }
+  }
+  if (row > 0) {
+    sheet.getRange(row, 2).setValue(payload);
+    sheet.getRange(row, 3).setValue(new Date());
+  } else {
+    sheet.appendRow([key, payload, new Date()]);
+  }
+  return ContentService.createTextOutput(JSON.stringify({ status: "saved" })).setMimeType(ContentService.MimeType.JSON);
+}`;
+    navigator.clipboard.writeText(script);
+    showToast('📋 Google Apps Script Code Copied!');
+  }
+
+  function refreshAllUI() {
+    updateHeaderUI();
+    if (!isStudentSession()) {
+      populateGradeSelects();
+      renderStudents();
+      renderAttendance();
+      renderFees();
+      renderMarks();
+    }
+  }
+
+  (function init() {
+    const today = new Date().toISOString().slice(0, 10);
+    const month = today.slice(0, 7);
+    document.getElementById('attDate').value = today;
+    document.getElementById('attPaperMonth').value = month;
+    document.getElementById('feeMonth').value = month;
+    document.getElementById('repMonth').value = month;
+
+    refreshAllUI();
+    syncFromCloud(true);
+
+    setInterval(() => {
+      syncFromCloud(true);
+    }, 20000);
+  })();
+</script>
+</body>
+</html>
