@@ -1,0 +1,17 @@
+{
+  "background_color": "#507e89",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "TREND INSTITUTE",
+  "orientation": "portrait",
+  "scope": "/",
+  "short_name": "TREND INSTITUTE",
+  "start_url": "/TREND-INSTITUTE/",
+  "theme_color": "#e81717",
+  "id": "TREND INSTITUTE/",
+  "categories": [
+    "education"
+  ],
+  "description": "TREND INDTITUTE Mathematics Class Manager",
+  "lang": "si"
+}
